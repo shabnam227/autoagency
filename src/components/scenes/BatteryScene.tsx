@@ -9,7 +9,7 @@ const list = [specs.range, specs.motorPower, specs.battery, specs.chargeTime, sp
 export default function BatteryScene() {
   return (
     <CinematicSection id="technology" label="Battery and motor technology">
-      <div className="mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-12">
+      <div className="mx-auto flex h-full max-w-[1600px] scene-body flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-12">
         <div className="max-w-xl">
           <SceneIndex id="technology" />
           <Headline lines={['Powered by', 'intelligence.']} accent={[1]} className="text-[clamp(2.2rem,5.5vw,5rem)]" />
@@ -33,7 +33,7 @@ export default function BatteryScene() {
             ))}
           </div>
           {!specsVerified && (
-            <p className="mt-3 flex items-center gap-2 text-xs text-fg-2 md:justify-end">
+            <p className="hide-short mt-3 flex items-center gap-2 text-xs text-fg-2 md:justify-end">
               <Info size={12} /> Demonstration values — placeholders until official product data is supplied.
             </p>
           )}

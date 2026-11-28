@@ -7,7 +7,7 @@ export default function InteriorScene() {
   return (
     <CinematicSection id="interior" label="Interior">
       <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-ink/70 to-transparent md:w-1/2" />
-      <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-end px-5 pb-24 md:justify-center md:px-10 md:pb-0">
+      <div className="relative mx-auto flex h-full max-w-[1600px] scene-body flex-col justify-end px-5 pb-24 md:justify-center md:px-10 md:pb-0">
         <div className="max-w-lg">
           <SceneIndex id="interior" />
           <Headline lines={['Designed', 'around you.']} accent={[1]} className="text-[clamp(2.4rem,6vw,5.6rem)]" />

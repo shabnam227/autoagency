@@ -15,7 +15,7 @@ export default function DrivingScene() {
   return (
     <CinematicSection id="driving" label="City driving">
       <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-ink/60 to-transparent" />
-      <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-12">
+      <div className="relative mx-auto flex h-full max-w-[1600px] scene-body flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-12">
         <div className="max-w-2xl">
           <SceneIndex id="driving" />
           <Headline lines={['Built to move.', 'Engineered to go further.']} accent={[1]} className="text-[clamp(2rem,5vw,4.6rem)]" />

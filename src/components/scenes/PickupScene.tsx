@@ -11,15 +11,15 @@ export default function PickupScene() {
   return (
     <CinematicSection id="pickup" label="Passenger pickup">
       <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-ink/70 to-transparent" />
-      <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-14">
+      <div className="relative mx-auto flex h-full max-w-[1600px] scene-body flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-14">
         <div className="max-w-2xl">
           <SceneIndex id="pickup" />
           <Headline lines={['Every journey begins', 'with a better ride.']} accent={[1]} className="text-[clamp(2.1rem,5.2vw,4.8rem)]" />
           <FadeIn delay={0.15}>
-            <p className="mt-5 max-w-md text-fg-2 md:text-lg">Smart, comfortable and affordable electric transportation for everyday journeys.</p>
+            <p className="hide-short mt-5 max-w-md text-fg-2 md:text-lg">Smart, comfortable and affordable electric transportation for everyday journeys.</p>
           </FadeIn>
         </div>
-        <div className="glass interactive w-full max-w-sm rounded-2xl p-5" role="status" aria-live="polite" aria-label="Trip status">
+        <div className="short-scale glass interactive w-full max-w-sm rounded-2xl p-5" role="status" aria-live="polite" aria-label="Trip status">
           <div className="flex items-center justify-between">
             <span className="eyebrow !text-[10px]">Trip status · demo</span>
             <span className="flex items-center gap-1.5 text-[11px] text-fg-2">

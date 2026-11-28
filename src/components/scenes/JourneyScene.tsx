@@ -16,16 +16,16 @@ export default function JourneyScene() {
   return (
     <CinematicSection id="journey" label="Passenger comfort and journey">
       <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-ink/70 via-ink/25 to-transparent md:w-1/2" />
-      <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-14">
+      <div className="relative mx-auto flex h-full max-w-[1600px] scene-body flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-14">
         <div className="max-w-xl">
           <SceneIndex id="journey" />
           <Headline lines={['More comfort.', 'Every kilometre.']} accent={[1]} className="text-[clamp(2.3rem,5.6vw,5.2rem)]" />
           <FadeIn delay={0.15}>
-            <p className="mt-5 hidden max-w-md text-fg-2 md:block">Smooth electric acceleration, a quiet cabin and a covered ride through the city. Tap a feature, or the glowing points on the vehicle while it waits at the signal.</p>
+            <p className="hide-short mt-5 hidden max-w-md text-fg-2 md:block">Smooth electric acceleration, a quiet cabin and a covered ride through the city. Tap a feature, or the glowing points on the vehicle while it waits at the signal.</p>
           </FadeIn>
         </div>
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <ul className="interactive hidden max-w-md grid-cols-2 gap-2 md:grid" aria-label="Passenger comfort features">
+          <ul className="hide-short interactive hidden max-w-md grid-cols-2 gap-2 md:grid" aria-label="Passenger comfort features">
             {comfortHotspots.map((h) => {
               const Icon = icons[h.id]
               const on = active === `comfort:${h.id}`
@@ -48,7 +48,7 @@ export default function JourneyScene() {
             Camera: <span className="text-fg">{views[Math.max(0, view)]}</span>
           </div>
         </div>
-        <p className="absolute bottom-3 left-5 hidden text-[11px] text-fg-2/70 md:left-10 md:block">Comfort features describe design intent; dimensions and capacities are to be confirmed with verified specifications.</p>
+        <p className="hide-short absolute bottom-3 left-5 hidden text-[11px] text-fg-2/70 md:left-10 md:block">Comfort features describe design intent; dimensions and capacities are to be confirmed with verified specifications.</p>
       </div>
     </CinematicSection>
   )

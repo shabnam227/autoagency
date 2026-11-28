@@ -29,12 +29,12 @@ export default function DropoffScene() {
   return (
     <CinematicSection id="dropoff" label="Passenger drop-off and payment">
       <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-ink/70 via-ink/25 to-transparent md:w-1/2" />
-      <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-24 pt-28 md:flex-row md:items-center md:px-10 md:pb-0 md:pt-0">
+      <div className="relative mx-auto flex h-full max-w-[1600px] scene-body flex-col justify-between px-5 pb-24 pt-28 md:flex-row md:items-center md:px-10 md:pb-0 md:pt-0">
         <div className="max-w-lg">
           <SceneIndex id="dropoff" />
           <Headline lines={['Arrive happy.', 'Pay less.']} accent={[1]} className="text-[clamp(2.4rem,6vw,5.6rem)]" />
           <FadeIn delay={0.15}>
-            <p className="mt-5 hidden max-w-md text-fg-2 md:block">A safe kerb-side stop, an easy step out and a quick digital or cash payment at the end of the trip.</p>
+            <p className="hide-short mt-5 hidden max-w-md text-fg-2 md:block">A safe kerb-side stop, an easy step out and a quick digital or cash payment at the end of the trip.</p>
           </FadeIn>
         </div>
 

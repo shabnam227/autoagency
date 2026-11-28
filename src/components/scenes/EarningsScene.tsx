@@ -21,13 +21,13 @@ export default function EarningsScene() {
   return (
     <CinematicSection id="earnings" label="Driver earnings">
       <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent" />
-      <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-12">
+      <div className="relative mx-auto flex h-full max-w-[1600px] scene-body short-row flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-12">
         <div className="max-w-xl">
           <SceneIndex id="earnings" />
           <Headline lines={['Lower costs.', 'Greater opportunities.']} accent={[1]} className="text-[clamp(2.1rem,5.2vw,4.8rem)]" />
         </div>
         <FadeIn className="interactive">
-          <div className="glass max-w-2xl rounded-3xl p-5 md:p-6">
+          <div className="short-scale phone-scale glass max-w-2xl rounded-3xl p-5 md:p-6">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">Illustrative daily earnings after energy costs</caption>
               <thead className="text-xs text-fg-2">

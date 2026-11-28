@@ -20,16 +20,16 @@ export default function FinalScene() {
   return (
     <CinematicSection id="final" label="Get started">
       <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/90 via-ink/50 to-transparent" />
-      <div className="relative mx-auto flex h-full max-w-[1600px] flex-col items-center justify-end px-5 pb-24 text-center md:pb-16">
+      <div className="relative mx-auto flex h-full max-w-[1600px] scene-body flex-col items-center justify-end px-5 pb-24 text-center md:pb-16">
         <div ref={logo} className="mb-8 flex items-center gap-3" style={{ opacity: 0 }}>
           <LogoMark size={40} animate />
           <span className="font-display text-lg font-bold tracking-[0.3em]">{brandConfig.company.toUpperCase()}</span>
         </div>
         <Headline lines={['The next generation', 'of electric mobility.']} accent={[1]} className="text-[clamp(2rem,5.4vw,5.2rem)]" />
         <FadeIn delay={0.15}>
-          <p className="mt-5 text-fg-2 md:text-lg">Your journey towards smarter mobility starts here.</p>
+          <p className="hide-short mt-5 text-fg-2 md:text-lg">Your journey towards smarter mobility starts here.</p>
         </FadeIn>
-        <FadeIn delay={0.25} className="interactive mt-8 flex max-w-4xl flex-wrap justify-center gap-3">
+        <FadeIn delay={0.25} className="final-ctas interactive mt-8 flex max-w-4xl flex-wrap justify-center gap-3">
           <button className="btn btn-primary" onClick={() => set({ modal: 'booking' })}>
             Book a Test Drive
           </button>

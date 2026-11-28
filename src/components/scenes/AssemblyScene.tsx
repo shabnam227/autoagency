@@ -23,7 +23,7 @@ export default function AssemblyScene() {
   const cur = steps[Math.max(0, step)]
   return (
     <CinematicSection id="assembly" label="Vehicle assembly">
-      <div className="mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-14">
+      <div className="mx-auto flex h-full max-w-[1600px] scene-body flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-14">
         <div className="max-w-xl">
           <SceneIndex id="assembly" />
           <Headline lines={['Precision engineered.', 'Intelligently assembled.']} accent={[1]} className="text-[clamp(2rem,5vw,4.6rem)]" />

@@ -33,7 +33,7 @@ export default function VehicleCustomizer({ webgl = true }: { webgl?: boolean })
   const current = paintColors.find((c) => c.id === s.paint)!
   const interact = () => (orbit.lastInteract = performance.now())
   return (
-    <div className="glass interactive w-full rounded-3xl p-4 md:w-[380px] md:p-6">
+    <div className="short-scale glass interactive w-full rounded-3xl p-4 md:w-[380px] md:p-6">
       <div className="flex items-baseline justify-between">
         <div className="eyebrow">Colour</div>
         <div className="font-display text-sm">{current.name}</div>

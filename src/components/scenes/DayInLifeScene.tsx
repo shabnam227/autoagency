@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { Sun, Sunrise, Sunset, BatteryCharging } from 'lucide-react'
 import { CinematicSection, SceneIndex, useSceneStep } from './Section'
 import Headline from '../ui/Headline'
@@ -6,6 +7,7 @@ import { anim } from '../../animations/animState'
 import { dayInLifeTotals } from '../../config/earningsConfig'
 import { defaultCurrency } from '../../config/fareConfig'
 import { formatMoney } from '../../store/useFareStore'
+import { useTicker } from '../../hooks/useTicker'
 
 const parts = [
   { label: 'Morning', note: 'Dashboard check · start of shift', icon: Sunrise },
@@ -19,6 +21,14 @@ export default function DayInLifeScene() {
   const T = dayInLifeTotals()
   const c = defaultCurrency
   const k = () => anim.dayProg
+  const statsRef = useRef<HTMLDivElement>(null)
+  // on phones the summary card replaces the running counters (same place, no overlap)
+  useTicker(() => {
+    const el = statsRef.current
+    if (!el) return
+    const o = window.innerWidth < 768 ? String(1 - anim.daySummary) : '1'
+    if (el.style.opacity !== o) el.style.opacity = o
+  })
   const stats = [
     { label: 'Journeys', get: () => T.journeys * k(), fmt: (v: number) => String(Math.round(v)) },
     { label: 'Passengers', get: () => T.passengers * k(), fmt: (v: number) => String(Math.round(v)) },
@@ -28,7 +38,7 @@ export default function DayInLifeScene() {
   return (
     <CinematicSection id="dayinlife" label="A day in the life of an electric auto driver">
       <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-ink/70 to-transparent" />
-      <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-12">
+      <div className="relative mx-auto flex h-full max-w-[1600px] scene-body flex-col justify-between px-5 pb-24 pt-28 md:px-10 md:pb-12">
         <div className="flex flex-col justify-between gap-5 md:flex-row">
           <div className="max-w-xl">
             <SceneIndex id="dayinlife" />
@@ -45,7 +55,7 @@ export default function DayInLifeScene() {
         </div>
 
         <div className="interactive relative flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div className="glass grid w-full max-w-xl grid-cols-2 gap-x-6 gap-y-3 rounded-2xl p-5 sm:grid-cols-4" aria-label="Running totals for the example day">
+          <div ref={statsRef} className="short-scale glass grid w-full max-w-xl grid-cols-2 gap-x-6 gap-y-3 rounded-2xl p-5 sm:grid-cols-4" aria-label="Running totals for the example day">
             {stats.map((s) => (
               <div key={s.label}>
                 <div className="text-[10px] uppercase tracking-wider text-fg-2">{s.label}</div>
@@ -57,7 +67,7 @@ export default function DayInLifeScene() {
             <p className="col-span-full text-[10px] text-fg-2/80">{parts[Math.max(0, part)].note} · example figures</p>
           </div>
           <LiveVar get={() => anim.daySummary} name="--s" className="absolute inset-x-0 bottom-0 w-full max-w-sm md:static" style={{ opacity: 'var(--s, 0)', transform: 'translateY(calc((1 - var(--s, 0)) * 20px))' } as React.CSSProperties}>
-            <div className="glass rounded-2xl p-5" role="region" aria-label="Daily summary">
+            <div className="short-scale glass rounded-2xl p-5" role="region" aria-label="Daily summary">
               <div className="flex items-center justify-between">
                 <h3 className="eyebrow !text-[10px]">Daily summary · example</h3>
                 <BatteryCharging size={16} className="text-volt" />

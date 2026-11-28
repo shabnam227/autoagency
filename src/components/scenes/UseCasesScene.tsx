@@ -18,13 +18,13 @@ export default function UseCasesScene() {
   return (
     <CinematicSection id="usecases" label="Passenger use cases">
       <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-ink/75 via-ink/35 to-transparent md:w-3/5" />
-      <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-between gap-4 px-5 pb-24 pt-28 md:justify-center md:px-10 md:pb-0 md:pt-0">
+      <div className="relative mx-auto flex h-full max-w-[1600px] scene-body short-row flex-col justify-between gap-4 px-5 pb-24 pt-28 md:justify-center md:px-10 md:pb-0 md:pt-0">
         <div className="max-w-xl">
           <SceneIndex id="usecases" />
           <Headline lines={['One vehicle.', 'Every kind of trip.']} accent={[1]} className="text-[clamp(2.1rem,5vw,4.6rem)]" />
         </div>
-        <div className="interactive max-w-xl">
-          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Journey scenario">
+        <div className="short-scale phone-scale interactive max-w-xl">
+          <div className="chip-scroller flex flex-wrap gap-2" role="radiogroup" aria-label="Journey scenario">
             {scenarios.map((s) => (
               <button
                 key={s.id}

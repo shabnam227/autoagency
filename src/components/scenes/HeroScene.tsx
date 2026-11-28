@@ -15,7 +15,7 @@ export default function HeroScene() {
   return (
     <CinematicSection id="hero" label="Introduction">
       <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/10 to-transparent md:from-ink/60" />
-      <div className="relative mx-auto flex h-full max-w-[1600px] flex-col justify-end px-5 pb-28 md:justify-center md:px-10 md:pb-0">
+      <div className="relative mx-auto flex h-full max-w-[1600px] scene-body flex-col justify-end px-5 pb-28 md:justify-center md:px-10 md:pb-0">
         <motion.div initial="hidden" animate={show} transition={{ staggerChildren: 0.12, delayChildren: 2.2 }} className="max-w-3xl">
           <motion.div variants={{ hidden: { opacity: 0 }, show: { opacity: 1 } }} transition={{ duration: 1 }} className="eyebrow mb-6">
             {brandConfig.model} · Electric three-wheeler
